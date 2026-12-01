@@ -1,0 +1,26 @@
+{
+  "version": 3,
+  "content": {
+    "id": "00872f01-d971-48dc-80f9-30c9171b9621",
+    "title": "Тетрадь смотрителя",
+    "chapters": [
+      {
+        "id": "55345a04-eb9b-44b3-9eb9-ceb9d326d34e",
+        "title": "Сигнал",
+        "file": "signal.html",
+        "html": "<h2>Когда загорается огонь</h2>\n<p>На карте остался <span data-qm-gap=\"map-gap\" data-qm-note=\"Сверить координаты\">[]</span>. См. <a href=\"arka.html\">запись об арке</a>.</p>\n<figure data-width=\"64\" data-align=\"left\"><img src=\"images/568c049e-4ac6-46ab-ab8d-dd54aeae40bd.png\" alt=\"Метка на карте\" width=\"1\" height=\"1\"><figcaption>Первая метка</figcaption></figure>",
+        "sourceDraft": null
+      },
+      {
+        "id": "b0d05b32-0ab7-4485-abe9-5da1ad06b45a",
+        "title": "Арка",
+        "file": "arka.html",
+        "html": "<p>Под аркой <span data-qm-draft=\"arch-draft\" data-qm-note=\"Уточнить цвет стекла\">мерцало </span><em><span data-qm-draft=\"arch-draft\" data-qm-note=\"Уточнить цвет стекла\">стекло</span></em>.</p>\n<figure data-width=\"32\" data-align=\"right\"><img src=\"images/568c049e-4ac6-46ab-ab8d-dd54aeae40bd.png\" alt=\"Та же метка\" width=\"1\" height=\"1\"><figcaption>Вторая метка</figcaption></figure>",
+        "sourceDraft": "<p>Под аркой <span data-qm-draft=\"arch-draft\">мерцало </span><em><span data-qm-draft=\"arch-draft\">стекло</span></em>.</p>\n<figure data-width=\"32\" data-align=\"right\"><img src=\"images/568c049e-4ac6-46ab-ab8d-dd54aeae40bd.png\" alt=\"Та же метка\" width=\"1\" height=\"1\"><figcaption>Вторая метка</figcaption></figure>\n<p>Черновая строка без конца"
+      }
+    ],
+    "current": "b0d05b32-0ab7-4485-abe9-5da1ad06b45a",
+    "css": "p { line-height: 1.8; }\nfigcaption { font-style: italic; }",
+    "cssDraft": null
+  }
+}

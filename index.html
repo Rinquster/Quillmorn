@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171c20" />
+    <title>Quillmorn</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <link rel="stylesheet" href="/assets/scrollbars.css" />
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark"><i data-icon="brand"></i></span><span>Quillmorn</span>
+      </div>
+      <div class="topbar">
+        <button class="icon mobile-nav" data-action="chapters" title="Оглавление" aria-label="Оглавление">
+          <i data-icon="panel"></i>
+        </button>
+        <button class="book-switch" data-action="library" title="Выбрать рукопись">
+          <i data-icon="book"></i><span id="book-header">Рукопись</span><i data-icon="chevron"></i>
+        </button>
+        <div class="mode-switch" role="group" aria-label="Представление главы">
+          <button data-mode="text" aria-pressed="true"><i data-icon="pen"></i>Текст</button>
+          <button data-mode="html" aria-pressed="false"><i data-icon="code"></i>HTML</button>
+        </div>
+        <div class="top-actions">
+          <button
+            data-action="save"
+            class="button secondary"
+            title="Сохранить (Ctrl+S)"
+            aria-label="Сохранить"
+          >
+            <i data-icon="save"></i><span>Сохранить</span>
+          </button>
+          <button data-action="export" class="button primary" title="Экспорт" aria-label="Экспорт">
+            <i data-icon="download"></i><span>Экспорт</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="workspace">
+      <aside class="nav-pane" aria-label="Главы рукописи">
+        <div class="section-head nav-head">
+          <h2>Оглавление</h2>
+          <div class="chapter-actions">
+            <button
+              class="icon"
+              data-action="chapter-delete"
+              title="Удалить текущую главу"
+              aria-label="Удалить текущую главу"
+            >
+              <i data-icon="trash"></i>
+            </button>
+            <button class="icon" data-action="chapter-new" title="Добавить главу" aria-label="Добавить главу">
+              <i data-icon="plus"></i>
+            </button>
+          </div>
+        </div>
+        <nav id="chapters" aria-label="Оглавление"></nav>
+        <div class="nav-bottom">
+          <button data-action="fragments"><i data-icon="chapter"></i>Нарезка главы</button>
+          <button data-action="dictionary"><i data-icon="book"></i>Словарь книги</button>
+          <button data-action="css"><i data-icon="css"></i>Стиль произведения</button>
+          <button data-action="import"><i data-icon="upload"></i>Импорт файлов</button>
+          <button data-action="settings"><i data-icon="settings"></i>Настройки</button>
+        </div>
+      </aside>
+      <div class="editor-column">
+        <div class="workspace-tools">
+          <div class="format-tools" id="format-tools" role="toolbar" aria-label="Форматирование">
+            <select id="block-type" aria-label="Стиль абзаца">
+              <option value="p">Абзац</option>
+              <option value="h1">Заголовок 1</option>
+              <option value="h2">Заголовок 2</option>
+              <option value="h3">Заголовок 3</option>
+              <option value="pre">Блок кода</option>
+            </select>
+            <span class="divider"></span>
+            <button class="icon" data-cmd="bold" title="Полужирный (Ctrl+B)" aria-label="Полужирный">
+              <i data-icon="bold"></i>
+            </button>
+            <button class="icon" data-cmd="italic" title="Курсив (Ctrl+I)" aria-label="Курсив">
+              <i data-icon="italic"></i>
+            </button>
+            <button class="icon" data-cmd="underline" title="Подчёркнутый (Ctrl+U)" aria-label="Подчёркнутый">
+              <i data-icon="underline"></i>
+            </button>
+            <button
+              class="icon index-button"
+              data-cmd="sup"
+              title="Верхний индекс"
+              aria-label="Верхний индекс"
+            >
+              x<sup>2</sup>
+            </button>
+            <button class="icon index-button" data-cmd="sub" title="Нижний индекс" aria-label="Нижний индекс">
+              x<sub>2</sub>
+            </button>
+            <span class="divider"></span>
+            <button class="icon" data-cmd="list" title="Список" aria-label="Список">
+              <i data-icon="list"></i>
+            </button>
+            <button class="icon" data-cmd="quote" title="Цитата" aria-label="Цитата">
+              <i data-icon="quote"></i>
+            </button>
+            <button
+              class="icon"
+              data-action="image"
+              title="Вставить изображение"
+              aria-label="Вставить изображение"
+            >
+              <i data-icon="image"></i>
+            </button>
+            <div class="tool-end">
+              <button class="icon" data-cmd="undo" title="Отменить (Ctrl+Z)" aria-label="Отменить">
+                <i data-icon="undo"></i></button
+              ><button class="icon" data-cmd="redo" title="Повторить" aria-label="Повторить">
+                <i data-icon="redo"></i>
+              </button>
+            </div>
+          </div>
+          <div id="source-tools" class="source-tools" hidden>
+            <span>HTML главы</span
+            ><button class="text-button" data-action="discard-source">Отменить правку HTML</button>
+          </div>
+          <div class="workspace-actions">
+            <button
+              type="button"
+              class="icon"
+              id="review-toggle"
+              aria-pressed="false"
+              aria-controls="review-tools"
+              title="Показать правки"
+              aria-label="Показать правки"
+            >
+              <i data-icon="check"></i>
+            </button>
+            <button
+              class="icon"
+              id="find-toggle"
+              title="Поиск по главе (Ctrl+F)"
+              aria-label="Поиск по главе"
+              aria-expanded="false"
+              aria-controls="find-bar"
+            >
+              <i data-icon="search"></i>
+            </button>
+            <button
+              class="notes-toggle"
+              data-action="inspector"
+              title="Авторские пометки"
+              aria-expanded="true"
+              aria-controls="inspector"
+            >
+              <i data-icon="note"></i>Пометки
+            </button>
+          </div>
+        </div>
+        <div id="review-tools" class="review-tools" hidden>
+          <span id="review-status" role="status"></span>
+          <button type="button" class="icon" id="review-prev" aria-label="Предыдущая правка" disabled>
+            <i data-icon="up"></i>
+          </button>
+          <button type="button" class="icon" id="review-next" aria-label="Следующая правка" disabled>
+            <i data-icon="down"></i>
+          </button>
+          <button type="button" class="text-button" data-action="baseline">Начать новую сверку</button>
+        </div>
+        <form id="find-bar" class="find-bar" role="search" aria-label="Поиск по главе" hidden>
+          <input
+            id="find-query"
+            type="text"
+            placeholder="Найти в главе"
+            aria-label="Строка поиска"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="find-controls">
+            <button
+              type="button"
+              class="find-option"
+              id="find-case"
+              aria-label="Учитывать регистр"
+              title="Учитывать регистр"
+              aria-pressed="false"
+            >
+              Аа
+            </button>
+            <button
+              type="button"
+              class="find-option"
+              id="find-regex"
+              aria-label="Регулярное выражение"
+              title="Регулярное выражение"
+              aria-pressed="false"
+            >
+              .*
+            </button>
+            <output id="find-count" aria-live="polite"></output>
+            <button
+              type="button"
+              class="icon"
+              id="find-prev"
+              title="Предыдущее совпадение (Shift+Enter)"
+              aria-label="Предыдущее совпадение"
+              disabled
+            >
+              <i data-icon="up"></i>
+            </button>
+            <button
+              type="submit"
+              class="icon"
+              id="find-next"
+              title="Следующее совпадение (Enter)"
+              aria-label="Следующее совпадение"
+              disabled
+            >
+              <i data-icon="down"></i>
+            </button>
+            <button
+              type="button"
+              class="icon"
+              id="find-close"
+              title="Закрыть поиск (Esc)"
+              aria-label="Закрыть поиск"
+            >
+              <i data-icon="close"></i>
+            </button>
+          </div>
+          <span id="find-error" role="status" hidden></span>
+        </form>
+        <div id="mode-error" class="inline-error" role="alert" hidden></div>
+        <div class="document-stage">
+          <div class="document-viewport">
+            <div id="document-scroll" class="document-scroll">
+              <article class="sheet">
+                <div class="sheet-meta"><i data-icon="chapter"></i><span id="filename"></span></div>
+                <h1 class="chapter-heading">
+                  <button data-action="chapter-edit" id="chapter-heading" title="Переименовать главу">
+                    Глава 1
+                  </button>
+                </h1>
+                <div id="prose"></div>
+                <div class="source-editor" id="source-editor" hidden>
+                  <pre id="source-mirror" aria-hidden="true"></pre>
+                  <textarea
+                    id="source"
+                    aria-label="HTML главы"
+                    aria-describedby="source-bracket-status"
+                    wrap="soft"
+                    spellcheck="false"
+                    hidden
+                  ></textarea>
+                </div>
+                <div id="chunk-overlay" aria-hidden="true"></div>
+                <div id="review-overlay" aria-hidden="true"></div>
+                <div id="find-overlay" aria-hidden="true"></div>
+              </article>
+            </div>
+          </div>
+          <div
+            id="fragment-scrollbar"
+            tabindex="0"
+            role="scrollbar"
+            aria-label="Прокрутка главы"
+            aria-controls="document-scroll"
+            aria-orientation="vertical"
+            aria-valuemin="0"
+            aria-valuenow="0"
+            hidden
+          >
+            <div class="scroll-thumb"></div>
+          </div>
+          <div
+            class="margin-rail"
+            id="chunk-rail"
+            role="group"
+            aria-label="Границы фрагментов у полосы прокрутки"
+            hidden
+          ></div>
+          <div
+            class="margin-rail"
+            id="review-rail"
+            role="group"
+            aria-label="Правки у полосы прокрутки"
+            hidden
+          ></div>
+          <div
+            class="margin-rail"
+            id="find-rail"
+            role="group"
+            aria-label="Совпадения у полосы прокрутки"
+            hidden
+          ></div>
+        </div>
+        <footer class="statusbar">
+          <button type="button" class="text-button" id="chunk-status" hidden></button>
+          <span id="source-bracket-status" role="status"></span>
+          <span id="stats">0 слов · 0 знаков</span
+          ><span id="save-status" role="status">Открываем рукопись…</span>
+        </footer>
+      </div>
+      <aside id="inspector" class="inspector" aria-label="Инструменты главы">
+        <section class="annotations">
+          <div class="section-head">
+            <h2>Авторские пометки</h2>
+            <span class="count" id="note-count">0</span>
+          </div>
+          <div class="note-actions">
+            <button data-action="gap"><span class="kind gap-kind">[]</span>Пропуск</button>
+            <button data-action="draft"><span class="kind draft-kind">{}</span>Черновик</button>
+          </div>
+          <div id="note-list"></div>
+          <button class="text-button clean-copy" data-action="clean-copy">
+            <i data-icon="copy"></i>Копировать чисто
+          </button>
+        </section>
+        <section class="symbol-section">
+          <div class="section-head">
+            <h2>Символы</h2>
+            <button
+              class="icon"
+              data-action="symbols"
+              title="Настроить символы"
+              aria-label="Настроить символы"
+            >
+              <i data-icon="settings"></i>
+            </button>
+          </div>
+          <div id="symbol-grid" class="symbol-grid"></div>
+          <select id="symbol-action" aria-label="Действие с символом">
+            <option value="copy">Копировать в буфер</option>
+            <option value="insert">Вставлять в текст</option>
+          </select>
+        </section>
+      </aside>
+    </main>
+    <button id="shade" data-action="dismiss-panels" aria-label="Закрыть панель" hidden></button>
+    <input
+      id="image-input"
+      type="file"
+      accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+      multiple
+      hidden
+    />
+    <input id="import-input" type="file" accept=".zip,.html,.htm,.css,image/*" multiple hidden />
+    <input id="folder-input" type="file" webkitdirectory multiple hidden />
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <form id="dialog-form">
+        <header class="dialog-head">
+          <h2 id="dialog-title"></h2>
+          <button class="icon" type="button" data-action="close" title="Закрыть" aria-label="Закрыть">
+            <i data-icon="close"></i>
+          </button>
+        </header>
+        <div id="dialog-body"></div>
+        <p id="dialog-error" role="alert" hidden></p>
+        <footer id="dialog-foot">
+          <div id="dialog-secondary"></div>
+          <button class="button secondary" type="button" data-action="close">Отмена</button
+          ><button class="button primary" id="dialog-submit" type="submit">Готово</button>
+        </footer>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

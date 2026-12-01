@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Шрифты, иконки и словари — Quillmorn</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./fonts.css">
+    <link rel="stylesheet" href="./scrollbars.css">
+    <style>
+      :root {
+        --bg: #191b20;
+        --ink: #e6e5e3;
+        --dim: #969aa3;
+        color-scheme: dark;
+        background: var(--bg);
+        color: var(--ink);
+        font: 1rem/1.65 Inter, sans-serif;
+      }
+      body { max-width: 44rem; margin: auto; padding: 3rem 1.5rem; }
+      a { color: #b6c8f1; text-underline-offset: .17em; }
+      a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+      h1 { font: 2.4rem/1.2 "IBM Plex Serif", serif; margin: 2.2rem 0 1.4rem; }
+      h2 { font-size: 1.2rem; margin: 2rem 0 .45rem; }
+      ul { padding-inline-start: 1.4rem; }
+      li + li { margin-block-start: .45rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="../">В редактор</a>
+      <h1>Шрифты, иконки и словари</h1>
+      <h2>Solar Outline</h2>
+      <p>Иконки создал Damir Tuarshe для 480 Design. В Quillmorn выбранные SVG собраны в спрайт, заливка приведена к <code>currentColor</code>. Для значка приложения добавлен тёмный фон.</p>
+      <p><a href="https://github.com/480-Design/Solar-Icon-Set">Solar Icon Set</a> · <a href="https://www.svgrepo.com/collection/solar-outline-icons/">Коллекция на SVG Repo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International</a></p>
+      <h2>Шрифты</h2>
+      <ul>
+        <li>Inter — The Inter Project Authors. <a href="https://github.com/rsms/inter">Проект Inter</a>.</li>
+        <li>IBM Plex Serif — IBM Corp. <a href="https://github.com/IBM/plex">Проект IBM Plex</a>.</li>
+        <li>Source Code Pro — Adobe. <a href="https://github.com/adobe-fonts/source-code-pro">Проект Source Code Pro</a>.</li>
+      </ul>
+      <p>Все три семейства распространяются по <a href="./fonts/OFL.txt" rel="license" lang="en">SIL Open Font License 1.1</a>.</p>
+      <h2>Словари орфографии</h2>
+      <ul>
+        <li>Русский словарь Александра Лебедева с дополнением Ласло Немета взят из набора LibreOffice через пакет <code>dictionary-ru</code> 3.0.0. <a href="https://github.com/LibreOffice/dictionaries/tree/master/ru_RU">Русский словарь LibreOffice</a> · <a href="./dictionaries/ru-LICENSE.txt" rel="license">Лицензия BSD и уведомление авторов</a>.</li>
+        <li>Словарь американского английского из проекта SCOWL составили Кевин Аткинсон и соавторы. Использована редакция от 7 декабря 2020 года из пакета <code>dictionary-en</code> 4.0.0. <a href="https://wordlist.aspell.net/">Проект SCOWL</a> · <a href="./dictionaries/en-LICENSE.txt" rel="license">Лицензии и уведомления авторов</a>.</li>
+      </ul>
+      <h2>Проверка орфографии</h2>
+      <p>В браузере работает Hunspell 1.6.2 Ласло Немета и соавторов, созданный на основе MySpell Кевина Хендрикса. Авторы предлагают Hunspell по лицензиям MPL 1.1, GPL 2.0 или новее и LGPL 2.1 или новее. <a href="https://github.com/hunspell/hunspell/tree/v1.6.2">Исходный код Hunspell 1.6.2</a> · <a href="https://github.com/kwonoj/docker-hunspell-wasm/tree/fc6a952-200131">Исходные файлы сборки WebAssembly</a> · <a href="./dictionaries/Hunspell-LICENSE.txt" rel="license">MPL 1.1 и уведомления Hunspell и MySpell</a>.</p>
+      <p>Для вызова Hunspell из JavaScript используется <code>hunspell-asm</code> 4.0.2 от OJ Kwon. <a href="https://github.com/kwonoj/hunspell-asm">Исходный код обёртки</a> · <a href="./dictionaries/hunspell-asm-LICENSE.txt" rel="license">Лицензии обёртки и её зависимостей</a>.</p>
+    </main>
+  </body>
+</html>
